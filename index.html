@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دمنوش خواب اوکسی‌نایت دکتر بیز | زارویما</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08120C;--surface:rgba(14,28,20,0.86);--card:rgba(20,39,28,0.78);
+  --ink:#F4F7F5;--muted:#C8D5CD;--soft:#98AEA1;--gold:#E8C37A;
+  --gold-dim:rgba(232,195,122,0.14);--gold-border:rgba(232,195,122,0.34);
+  --line:rgba(68,108,84,0.42);--btn-ink:#08120C;--ok:#7AE5B5;
+  --ok-bg:rgba(122,229,181,0.12);--err:#FF637D;--shadow:0 24px 60px rgba(3,8,5,0.58);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(920px 540px at 85% 4%,rgba(232,195,122,0.13),transparent 60%),radial-gradient(760px 540px at 12% 52%,rgba(46,112,73,0.2),transparent 62%),var(--bg);color:var(--ink);font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;line-height:1.85;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--surface);border:1px solid var(--gold-border);border-radius:22px;padding:14px 22px;margin-bottom:24px;box-shadow:var(--shadow)}
+.logo{font-size:20px;font-weight:900;color:var(--gold)}.logo small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;margin-bottom:24px;box-shadow:var(--shadow);align-items:center}
+.badge{display:inline-block;background:var(--gold-dim);border:1px solid var(--gold-border);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:12.5px;font-weight:700;margin-bottom:10px}
+.hero h1{margin:0 0 12px;font-size:28px;line-height:1.4;font-weight:900}
+.hero p{margin:0 0 18px;color:var(--muted)}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.feat{background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13.5px}
+.feat b{color:var(--gold)}
+.product-box{background:linear-gradient(160deg,rgba(232,195,122,0.14),rgba(13,27,19,0.9));border:1px solid var(--gold-border);border-radius:24px;padding:26px;text-align:center}
+.product-box h3{margin:8px 0 4px;font-size:20px;color:var(--gold)}
+.product-box p{margin:0 0 14px;color:var(--soft);font-size:13.5px}
+.price{font-size:24px;font-weight:900;color:var(--ink);margin-bottom:14px}
+.btn{min-height:44px;padding:0 22px;border-radius:13px;border:0;background:linear-gradient(135deg,#F2D391 0%,#DCB05B 100%);color:var(--btn-ink);font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.outline{background:rgba(232,195,122,0.08);color:var(--gold);border:1px solid var(--gold-border)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:24px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
+.panel h2{margin:0 0 14px;font-size:19px;font-weight:800;color:var(--gold)}
+label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--muted);margin-bottom:12px}
+input,textarea,select{width:100%;min-height:42px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(8,18,12,0.88);color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:86px;resize:vertical}
+.stars-pick{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.star-btn{background:rgba(255,255,255,0.04);border:1px solid var(--line);color:var(--soft);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+.star-btn.active{border-color:var(--gold);background:var(--gold-dim);color:var(--gold);font-weight:800}
+.reviews-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rev-item{background:rgba(8,18,12,0.72);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rev-stars{color:var(--gold);direction:ltr}
+.rev-poll{display:inline-block;font-size:12px;color:var(--gold);background:var(--gold-dim);border:1px solid var(--gold-border);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.rev-body{margin:0;font-size:14px;color:var(--ink)}
+.admin-reply{margin-top:10px;padding:9px 12px;border-radius:11px;background:var(--ok-bg);border:1px solid rgba(122,229,181,0.34);color:var(--ok);font-size:13px}
+.msg{margin-top:10px;font-size:13.5px;color:var(--soft)}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:14px 0 28px}
+@media(max-width:860px){.hero,.grid-2,.reviews-list,.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">زارویما <small>فروشگاه تخصصی دمنوش‌های گیاهی</small></div>
+    <nav>
+      <a href="#about">معرفی محصول</a>
+      <a href="#order">ثبت سفارش</a>
+      <a href="#review-section">نظرسنجی و دیدگاه</a>
+      <a href="#reviews-board">تجربه مصرف‌کنندگان</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="about">
+    <div>
+      <span class="badge">فرمولاسیون گیاهی آرامش شبانه · بسته ۲۰ عددی</span>
+      <h1>دمنوش خواب اوکسی‌نایت دکتر بیز</h1>
+      <p>ترکیبی متعادل از بابونه، بهارنارنج، بادرنجبویه و گل‌ساعتی برای کمک به کاهش تنش‌های روزانه و ایجاد آرامش طبیعی پیش از خواب، بدون ایجاد وابستگی.</p>
+      <div class="features">
+        <div class="feat"><b>۱۰۰٪ گیاهی:</b> فاقد کافئین و اسانس مصنوعی</div>
+        <div class="feat"><b>زمان مصرف:</b> ۳۰ تا ۴۵ دقیقه قبل از خواب</div>
+        <div class="feat"><b>تعداد در بسته:</b> ۲۰ تی‌بگ لفاف‌دار استاندارد</div>
+        <div class="feat"><b>دم‌آوری سریع:</b> ۵ تا ۷ دقیقه در آب جوش</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#order" class="btn">سفارش دمنوش اوکسی‌نایت</a>
+        <a href="#review-section" class="btn outline">ثبت نظر و امتیاز</a>
+      </div>
+    </div>
+    <div class="product-box">
+      <div class="badge">ارسال سریع از زارویما</div>
+      <h3>Oxy Night Herbal Tea</h3>
+      <p>دمنوش آرام‌بخش و تنظیم‌کننده روتین خواب دکتر بیز</p>
+      <div class="price">۲۴۵,۰۰۰ تومان</div>
+      <a href="#order" class="btn" style="width:100%">تکمیل فرم سفارش</a>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <!-- فرم سفارش آزاد و دست‌نخورده برای اتصال به شیت شما -->
+    <section class="panel" id="order">
+      <h2>ثبت سفارش محصول</h2>
+      <form id="order-form" method="POST">
+        <label>نام و نام خانوادگی
+          <input type="text" id="ord-name" name="name" placeholder="مثلاً: سارا محمدی">
+        </label>
+        <label>شماره تماس
+          <input type="tel" id="ord-phone" name="phone" placeholder="0912...">
+        </label>
+        <label>تعداد بسته
+          <select id="ord-qty" name="qty">
+            <option value="1">۱ بسته (۲۰ عددی)</option>
+            <option value="2">۲ بسته (ارسال سریع)</option>
+            <option value="3">۳ بسته (پک اقتصادی)</option>
+          </select>
+        </label>
+        <label>شهر و نشانی پستی
+          <textarea id="ord-address" name="address" placeholder="استان، شهر، نشانی کامل..."></textarea>
+        </label>
+        <button type="submit" class="btn" style="width:100%">ثبت نهایی سفارش</button>
+      </form>
+    </section>
+
+    <section class="panel" id="review-section">
+      <h2>نظرسنجی و ثبت دیدگاه شما</h2>
+      <form id="review-form">
+        <label>نام شما
+          <input type="text" id="rev-name" placeholder="نام خود را بنویسید (اختیاری)">
+        </label>
+        <label>امتیاز شما به دمنوش اوکسی‌نایت</label>
+        <div class="stars-pick" id="stars-pick">
+          <button type="button" class="star-btn active" data-star="5">★★★★★ (۵)</button>
+          <button type="button" class="star-btn" data-star="4">★★★★ (۴)</button>
+          <button type="button" class="star-btn" data-star="3">★★★ (۳)</button>
+          <button type="button" class="star-btn" data-star="2">★★ (۲)</button>
+          <button type="button" class="star-btn" data-star="1">★ (۱)</button>
+        </div>
+        <label>بیشترین تاثیری که تجربه کردید چیست؟
+          <select id="rev-poll">
+            <option value="آرامش قبل از خواب">آرامش قبل از خواب</option>
+            <option value="کاهش تنش پایان روز">کاهش تنش پایان روز</option>
+            <option value="طعم و عطر گیاهی دلپذیر">طعم و عطر گیاهی دلپذیر</option>
+            <option value="کیفیت خواب شبانه">کیفیت خواب شبانه</option>
+          </select>
+        </label>
+        <label>متن نظر شما
+          <textarea id="rev-comment" required placeholder="تجربه خود را از مصرف دمنوش اوکسی‌نایت بنویسید..."></textarea>
+        </label>
+        <button type="submit" class="btn" style="width:100%">ثبت نظر در سایت</button>
+        <p class="msg" id="review-status"></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="panel" id="reviews-board">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <h2 style="margin:0">دیدگاه مصرف‌کنندگان و پاسخ زارویما</h2>
+      <button type="button" class="btn outline" id="btn-refresh-reviews" style="min-height:36px;padding:0 14px;font-size:13px">به‌روزرسانی نظرات</button>
+    </div>
+    <div class="reviews-list" id="reviews-list">
+      <p class="msg">در حال بارگذاری نظرات...</p>
+    </div>
+  </section>
+
+  <footer>زارویما · عرضه مستقیم دمنوش خواب اوکسی‌نایت دکتر بیز</footer>
+</div>
+
+<script>
+(function () {
+  const ZARVIMA_SYNC = {
+    appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzSCCUg6f0wc3P0MOQILOOmaxd5vITBPyJCMgGs6mw5QVZZNBQwZ3mt2zHpc9pLPRPK-A/exec',
+    github: {
+      owner: 'Security-76',
+      repo: 'zarvima-admin',
+      branch: 'main',
+      path: 'db.json',
+      token: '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'
+    }
+  };
+
+  function ghApiUrl() {
+    const g = ZARVIMA_SYNC.github;
+    return (
+      'https://api.github.com/repos/' +
+      encodeURIComponent(g.owner) + '/' +
+      encodeURIComponent(g.repo) + '/contents/' +
+      encodeURIComponent(g.path)
+    );
+  }
+
+  function ghHeaders() {
+    return {
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Authorization': 'Bearer ' + ZARVIMA_SYNC.github.token
+    };
+  }
+
+  function decodeB64(b64) {
+    const clean = String(b64 || '').replace(/\n/g, '');
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  function encodeB64(str) {
+    const bytes = new TextEncoder().encode(String(str || ''));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  async function readDbFromGitHub() {
+    const g = ZARVIMA_SYNC.github;
+    const res = await fetch(ghApiUrl() + '?ref=' + encodeURIComponent(g.branch) + '&_=' + Date.now(), {
+      headers: ghHeaders(),
+      cache: 'no-store'
+    });
+    if (res.status === 404) {
+      return { sha: null, json: { reviews: [], visits: [] } };
+    }
+    if (!res.ok) {
+      throw new Error('GitHub read error (' + res.status + ')');
+    }
+    const data = await res.json();
+    const parsed = data.content ? JSON.parse(decodeB64(data.content)) : { reviews: [], visits: [] };
+    if (!Array.isArray(parsed.reviews)) parsed.reviews = [];
+    if (!Array.isArray(parsed.visits)) parsed.visits = [];
+    return { sha: data.sha || null, json: parsed };
+  }
+
+  async function writeDbToGitHub(jsonObj, message) {
+    const g = ZARVIMA_SYNC.github;
+    const current = await readDbFromGitHub();
+    const body = {
+      message: message || 'Update db.json from Zarvima site',
+      content: encodeB64(JSON.stringify(jsonObj, null, 2)),
+      branch: g.branch
+    };
+    if (current.sha) body.sha = current.sha;
+
+    const res = await fetch(ghApiUrl(), {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      throw new Error('GitHub write error (' + res.status + ')');
+    }
+  }
+
+  async function readDbFromAppsScript() {
+    const url = ZARVIMA_SYNC.appsScriptUrl;
+    if (!url) throw new Error('Apps Script URL not configured');
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(), {
+      cache: 'no-store'
+    });
+    if (!res.ok) throw new Error('Apps Script GET error (' + res.status + ')');
+    const data = await res.json();
+    if (data && data.ok === false) throw new Error(data.error || 'Apps Script error');
+    return {
+      reviews: Array.isArray(data.reviews) ? data.reviews : [],
+      visits: Array.isArray(data.visits) ? data.visits : []
+    };
+  }
+
+  async function postToAppsScript(payload) {
+    const url = ZARVIMA_SYNC.appsScriptUrl;
+    if (!url) throw new Error('Apps Script URL not configured');
+    await fetch(url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  async function loadReviewsData() {
+    try {
+      const { json } = await readDbFromGitHub();
+      return json.reviews;
+    } catch (_) {
+      const data = await readDbFromAppsScript();
+      return data.reviews;
+    }
+  }
+
+  function detectSource() {
+    const ref = (document.referrer || '').toLowerCase();
+    const qs = (location.search || '').toLowerCase();
+    if (ref.includes('instagram') || qs.includes('insta') || qs.includes('ig')) return 'اینستاگرام';
+    if (ref.includes('google') || ref.includes('bing') || ref.includes('t.me')) return 'جستجو و شبکه ها';
+    return 'مستقیم / یا لینک وبسایت';
+  }
+
+  async function trackVisitOnce() {
+    try {
+      if (sessionStorage.getItem('zarvima_visit_logged')) return;
+      sessionStorage.setItem('zarvima_visit_logged', '1');
+      const source = detectSource();
+      const visitItem = {
+        id: 'v_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        source: source,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const { json } = await readDbFromGitHub();
+        json.visits.push(visitItem);
+        await writeDbToGitHub(json, 'Log site visit');
+      } catch (_) {
+        await postToAppsScript({
+          type: 'visit',
+          source: source,
+          createdAt: visitItem.createdAt
+        });
+      }
+    } catch (_) {}
+  }
+
+  function renderReviews(list) {
+    const box = document.getElementById('reviews-list');
+    box.innerHTML = '';
+    if (!list.length) {
+      box.innerHTML = '<p class="msg">هنوز دیدگاهی ثبت نشده است. اولین نفر باشید!</p>';
+      return;
+    }
+    list.forEach(function (r) {
+      const stars = Math.min(5, Math.max(1, parseInt(r.stars || r.rating, 10) || 5));
+      const el = document.createElement('article');
+      el.className = 'rev-item';
+      el.innerHTML =
+        '<div class="rev-head"><b>' + esc(r.name || 'خریدار زارویما') + '</b>' +
+        '<span class="rev-stars">' + '★'.repeat(stars) + '☆'.repeat(5 - stars) + '</span></div>' +
+        (r.poll ? '<span class="rev-poll">' + esc(r.poll) + '</span>' : '') +
+        '<p class="rev-body">' + esc(r.comment || '') + '</p>' +
+        (r.reply ? '<div class="admin-reply"><b>پاسخ پشتیبانی زارویما:</b> ' + esc(r.reply) + '</div>' : '');
+      box.appendChild(el);
+    });
+  }
+
+  async function loadReviews() {
+    const box = document.getElementById('reviews-list');
+    try {
+      const reviews = await loadReviewsData();
+      renderReviews(reviews);
+    } catch (err) {
+      box.innerHTML = '<p class="msg err">خطا در بارگذاری نظرات: ' + esc(err.message) + '</p>';
+    }
+  }
+
+  let selectedStars = 5;
+  document.querySelectorAll('#stars-pick .star-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#stars-pick .star-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      selectedStars = parseInt(btn.getAttribute('data-star'), 10) || 5;
+    });
+  });
+
+  document.getElementById('review-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const st = document.getElementById('review-status');
+    const name = document.getElementById('rev-name').value.trim() || 'خریدار زارویما';
+    const poll = document.getElementById('rev-poll').value;
+    const comment = document.getElementById('rev-comment').value.trim();
+    if (!comment) return;
+
+    st.className = 'msg';
+    st.textContent = 'در حال ثبت نظر شما...';
+
+    const newReview = {
+      id: 'r_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      name: name,
+      stars: selectedStars,
+      poll: poll,
+      source: detectSource(),
+      comment: comment,
+      reply: '',
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      const { json } = await readDbFromGitHub();
+      json.reviews.unshift(newReview);
+      await writeDbToGitHub(json, 'Add review from site');
+
+      document.getElementById('rev-comment').value = '';
+      st.className = 'msg ok';
+      st.textContent = 'نظر شما با موفقیت ثبت شد.';
+      renderReviews(json.reviews);
+    } catch (_) {
+      try {
+        await postToAppsScript(Object.assign({ type: 'review' }, newReview));
+        document.getElementById('rev-comment').value = '';
+        st.className = 'msg ok';
+        st.textContent = 'نظر شما از طریق اپ‌اسکریپت ثبت شد.';
+        setTimeout(loadReviews, 1200);
+      } catch (err2) {
+        st.className = 'msg err';
+        st.textContent = 'خطا در ثبت نظر: ' + err2.message;
+      }
+    }
+  });
+
+  document.getElementById('btn-refresh-reviews').addEventListener('click', loadReviews);
+
+  loadReviews();
+  trackVisitOnce();
+})();
+</script>
+</body>
+</html>
